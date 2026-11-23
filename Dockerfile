@@ -10,7 +10,11 @@ FROM debian:stable-slim@sha256:fbfb4059d2127120aa05b6e6064523d2102552f0cf0026ddf
 # Update System
 RUN apt-get update -y \
  && apt-get upgrade -y \
- && apt-get install curl -y
+ && apt-get install curl \
+                    git \
+                    default-jdk \
+                    procps \
+                    -y 
 
 # Install Conda
 RUN curl -fSL --retry 3 \
@@ -27,4 +31,4 @@ COPY environment.yml /tmp/environment.yml
 RUN conda env create -f /tmp/environment.yml
 
 # Activate Environment
-RUN conda activate data-science-env
+ENV PATH="/opt/conda/envs/data-science-env/bin:$PATH"

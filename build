@@ -1,1 +1,1 @@
-docker build --progress=plain . -t berdal84/data-science
+docker build --progress=plain . -t 42borgata/data-science:0.1.0
