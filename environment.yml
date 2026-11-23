@@ -2,7 +2,7 @@ name: data-science-env
 channels:
   - conda-forge
 dependencies:
-  - python=3.11
+  - python=3.12
   - pandas
   - openpyxl
   - cellpose>=4.1.0
@@ -13,3 +13,4 @@ dependencies:
   - py-opencv
   - czifile
   - nd2
+
