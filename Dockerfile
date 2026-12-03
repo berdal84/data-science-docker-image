@@ -27,8 +27,44 @@ ENV PATH="/opt/conda/bin:$PATH"
 # Install Environment
 RUN conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main \
  && conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
-COPY environment.yml /tmp/environment.yml
-RUN conda env create -f /tmp/environment.yml
+
+# Create Environment
+RUN conda create -n data-science-env -c conda-forge python=3.12
 
 # Activate Environment
 ENV PATH="/opt/conda/envs/data-science-env/bin:$PATH"
+
+# Python packages
+RUN conda install -y -n data-science-env \
+    --override-channels -c conda-forge \
+    pandas \
+    openpyxl \
+    "cellpose>=4.1.0" \
+    tifffile \
+    numpy \
+    scikit-image \
+    matplotlib \
+    py-opencv \
+    czifile \
+    nd2
+
+# R and CRAN packages
+RUN conda install -y -n data-science-env \
+    --override-channels -c conda-forge \
+    r-base \
+    r-tidyverse \
+    r-pheatmap \
+    r-rcolorbrewer \
+    r-ggrepel
+
+# Bioconductor packages
+RUN conda install -y -n data-science-env \
+    --override-channels -c conda-forge -c bioconda \
+    bioconductor-deseq2 \
+    bioconductor-biomart
+
+# Checks
+RUN which python \
+    && python --version \
+    && which Rscript \
+    && Rscript --version
