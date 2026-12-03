@@ -1,1 +1,5 @@
-docker build --progress=plain . -t 42borgata/data-science
+#!/usr/bin/env bash
+
+# --network=host to build when VPN is ON
+
+docker build --network=host --progress=plain . -t 42borgata/data-science
